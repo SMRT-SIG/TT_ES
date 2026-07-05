@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bishan Depot Test Track ES Recovery & Startup Checklist</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #2980b9;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+        }
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 1.8em;
+        }
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.3em;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+        ul.checklist {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul.checklist li {
+            margin-bottom: 12px;
+            padding: 10px;
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        ul.checklist li:hover {
+            background-color: #f0f8ff;
+        }
+        ul.checklist label {
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        input[type="checkbox"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+        .note {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-left: 28px;
+        }
+        
+        /* Updated to make the red text bold */
+        .code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.95em;
+            color: #c0392b;
+            font-weight: bold; 
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; }
+            ul.checklist li { border: 1px solid #ddd; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Bishan Depot Test Track</h1>
+        <p><strong>Environment Simulator (ES) Recovery & Startup Checklist</strong></p>
+    </header>
+
+    <!-- SECTION 1 -->
+    <h2>1. Failure Mode Identification & Initial Recovery</h2>
+    <ul class="checklist">
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>NCO Creation & Recovery:</strong> NCO created. Recover by moving train or reset MAU.</span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Verify Failure:</strong> MAU detected failure at NMS due to ES simulator program shutdown or hang.</span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Reset:</strong> Proceed to reset ES simulator.</span>
+            </label>
+        </li>
+    </ul>
+
+    <!-- SECTION 2 -->
+    <h2>2. Start up ES Simulator Program</h2>
+    <p class="note">*Note: Inform DC to switch CBTC before proceeding.</p>
+    <ul class="checklist">
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Remote Desktop:</strong> Connect to IP <span class="code">172.28.63.11</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Login:</strong> Username: <span class="code">EDNGadmin</span> | Password: <span class="code">SINGadmin20@</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Select Icon:</strong> Select desktop icon <span class="code">"SinagporeES"</span> (SingaporeES)</span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Select File:</strong> Select file <span class="code">"SingaporeES_BSD_TT_SimPMI"</span></span>
+            </label>
+        </li>
+    </ul>
+
+    <!-- SECTION 3 -->
+    <h2>3. Configure Startup Options</h2>
+    <ul class="checklist">
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>ES Type: <span class="code">"Wayside ES"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Usage mode: <span class="code">"Lab Configuration"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Select Train ID: <span class="code">"None"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Select Test Track Config: <span class="code">"Integrate"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Select TI: <span class="code">"None"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Select Real MAU Zone on A: <span class="code">"None"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Select Real MAU Zone on B: <span class="code">"None"</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span>Optional Components: Tick <span class="code">"ZC 7010"</span></span>
+            </label>
+        </li>
+    </ul>
+
+    <!-- SECTION 4 -->
+    <h2>4. Signal Aspect Configuration & Handover</h2>
+    <ul class="checklist">
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Verify Pop-up:</strong> Confirm pop-up screen shows <span class="code">B95, B74, B91, B76</span> in <strong>RED Aspect</strong>.</span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Navigate Menu:</strong> Go to <span class="code">Guideway / Signal Information</span></span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Adjust Health/Aspect:</strong> Go to Fail Aspect/Health, Check <strong>"ON"</strong>, and select <strong>White</strong> for <span class="code">B95, B74, B91, B76</span>.</span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Secure Station:</strong> LOCK the computer.</span>
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox">
+                <span><strong>Final Handover:</strong> Call IMCC to impose TRS.</span>
+            </label>
+        </li>
+    </ul>
+
+</div>
+
+</body>
+</html>
